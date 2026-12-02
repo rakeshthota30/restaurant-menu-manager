@@ -1,0 +1,86 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Register - Rakesh Restaurant{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card p-4">
+
+                <div class="text-center mb-4">
+
+                    <h2 class="banner-title">
+                        Create Account
+                    </h2>
+
+                    <p class="banner-description">
+                        Register to access our restaurant menu.
+                    </p>
+
+                    <div class="gold-divider"></div>
+
+                </div>
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    {% for field in form %}
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.errors %}
+                                <div class="text-danger mt-1">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+
+                            {% if field.help_text %}
+                                <small class="text-light">
+                                    {{ field.help_text }}
+                                </small>
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+                        Register
+                    </button>
+
+                </form>
+
+                <div class="text-center mt-4">
+
+                    <p>
+                        Already have an account?
+                        <a href="{% url 'login' %}">
+                            Login here
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

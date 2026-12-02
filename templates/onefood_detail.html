@@ -1,0 +1,91 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Food Details{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow">
+
+                {% if food.image %}
+                    <img src="{{ food.image.url }}"
+                         class="card-img-top"
+                         style="height: 350px; object-fit: cover;"
+                         alt="{{ food.name }}">
+                {% endif %}
+
+                <div class="card-body">
+
+                    <h2 class="card-title">{{ food.name }}</h2>
+
+                    <hr>
+
+                    <p>
+                        <strong>Description:</strong>
+                        {{ food.description }}
+                    </p>
+
+                    <p>
+                        <strong>Price:</strong>
+                        ₹{{ food.price }}
+                    </p>
+
+                    <p>
+                        <strong>Category:</strong>
+                        {{ food.category }}
+                    </p>
+
+                    <p>
+                        <strong>Food Type:</strong>
+                        {{ food.food_type }}
+                    </p>
+
+                    <p>
+                        <strong>Availability:</strong>
+
+                        {% if food.is_available %}
+                            <span class="badge bg-success">Available</span>
+                        {% else %}
+                            <span class="badge bg-danger">Not Available</span>
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        <strong>Created At:</strong>
+                        {{ food.created_at }}
+                    </p>
+
+                    <p>
+                        <strong>Updated At:</strong>
+                        {{ food.updated_at }}
+                    </p>
+
+                    <hr>
+
+                    <a href="{% url 'edit_food' food.id %}"
+                       class="btn btn-warning">
+                        Edit Food
+                    </a>
+
+                    <a href="{% url 'food_home' %}"
+                       class="btn btn-secondary">
+                        Back to Menu
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

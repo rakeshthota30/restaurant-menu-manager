@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home - Restaurant Menu{% endblock %}
+
+{% block content %}
+
+<!-- Premium Restaurant Welcome Banner -->
+<div class="restaurant-banner text-center mb-5">
+
+    <p class="banner-subtitle">WELCOME TO</p>
+
+    <h1 class="banner-title">
+        Rakesh Restaurant
+    </h1>
+
+    <div class="gold-divider"></div>
+
+    <p class="banner-description">
+        Experience the Taste of Excellence.
+        Fresh Ingredients, Delicious Food and Unforgettable Flavours.
+    </p>
+
+    <div class="mt-4">
+
+        <!-- Navigate to Our Food Menu Page -->
+        <a href="{% url 'explore_menu' %}" class="btn btn-primary me-2">
+            Explore Menu
+        </a>
+
+        <!-- Navigate to Add Food Page -->
+        <a href="{% url 'add_food' %}" class="btn btn-outline-light">
+            Add Food
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
+```

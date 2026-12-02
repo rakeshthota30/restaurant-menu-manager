@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Restaurant Menu Manager{% endblock %}</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Black and Gold Restaurant Theme -->
+    <style>
+
+        /* Main Body */
+        body {
+            background-color: #171717;
+            color: #f5f0e6;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #0d0d0d !important;
+            padding: 16px 0;
+            border-bottom: 2px solid #c9a44c;
+        }
+
+        .navbar-brand {
+            color: #d4af37 !important;
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation Buttons */
+        .navbar .btn {
+            margin-left: 8px;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+        }
+
+        .navbar .btn-outline-light {
+            border-color: #d4af37;
+            color: #d4af37;
+        }
+
+        .navbar .btn-outline-light:hover {
+            background-color: #d4af37;
+            color: #111;
+        }
+
+        .navbar .btn-info {
+            background-color: #c9a44c;
+            border-color: #c9a44c;
+            color: #111;
+        }
+
+        .navbar .btn-info:hover {
+            background-color: #e0bd65;
+            border-color: #e0bd65;
+        }
+
+        .navbar .btn-warning {
+            background-color: #d4af37;
+            border-color: #d4af37;
+            color: #111;
+        }
+
+        .navbar .btn-warning:hover {
+            background-color: #e0bd65;
+            color: #111;
+        }
+
+        /* Main Content */
+        .container {
+            padding-top: 10px;
+        }
+
+        /* Headings */
+        h1, h2, h3, h4, h5 {
+            color: #d4af37;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        p {
+            color: #e5e5e5;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Food Cards */
+        .card {
+            background-color: #242424;
+            color: #f5f0e6;
+            border: 1px solid #8f7130;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(201, 164, 76, 0.12);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+            border-color: #d4af37;
+        }
+
+        .card img {
+            border-radius: 12px 12px 0 0;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.04);
+        }
+
+        .card .card-title {
+            color: #d4af37;
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            font-weight: 600;
+        }
+
+        .card .card-text {
+            color: #e5e5e5;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Buttons */
+        .btn {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background-color: #c9a44c;
+            border-color: #c9a44c;
+            color: #111;
+        }
+
+        .btn-primary:hover {
+            background-color: #e0bd65;
+            border-color: #e0bd65;
+            color: #111;
+        }
+
+        .btn-success {
+            background-color: #52734d;
+            border-color: #52734d;
+        }
+
+        /* Form Fields */
+        .form-control,
+        .form-select {
+            background-color: #292929;
+            color: #fff;
+            border: 1px solid #8f7130;
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+        }
+
+        .form-control::placeholder {
+            color: #b5b5b5;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background-color: #292929;
+            color: #fff;
+            border-color: #d4af37;
+            box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.2);
+        }
+
+        .form-select option {
+            background-color: #292929;
+            color: #fff;
+        }
+
+        /* Labels */
+        label {
+            color: #d4af37;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+        }
+
+        /* Tables */
+        .table {
+            color: #f5f0e6;
+            border-color: #8f7130;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Premium Restaurant Welcome Banner */
+        .restaurant-banner {
+            background: linear-gradient(135deg, #242424, #0d0d0d);
+            border: 1px solid #8f7130;
+            border-radius: 15px;
+            padding: 55px 20px;
+            box-shadow: 0 5px 25px rgba(212, 175, 55, 0.12);
+        }
+
+        .banner-subtitle {
+            color: #d4af37;
+            letter-spacing: 5px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .banner-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: #d4af37;
+            margin: 12px 0;
+        }
+
+        .gold-divider {
+            width: 90px;
+            height: 3px;
+            background-color: #d4af37;
+            margin: 20px auto;
+        }
+
+        .banner-description {
+            color: #e5e5e5;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* Responsive Banner */
+        @media (max-width: 576px) {
+            .banner-title {
+                font-size: 32px;
+            }
+
+            .restaurant-banner {
+                padding: 35px 15px;
+            }
+        }
+
+        /* Professional Food Card Design */
+        .food-card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: #242424;
+            border: 1px solid #8f7130;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .food-card:hover {
+            transform: translateY(-7px);
+            border-color: #d4af37;
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Food Image */
+        .food-card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .food-card:hover .food-card-img {
+            transform: scale(1.05);
+        }
+
+        /* Food Card Content */
+        .food-card .card-body {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            padding: 20px;
+        }
+
+        .food-card .card-title {
+            color: #d4af37;
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .food-card .card-text {
+            color: #e5e5e5;
+            line-height: 1.6;
+        }
+
+        .food-price {
+            color: #d4af37;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .food-buttons {
+            margin-top: auto;
+            padding-top: 15px;
+        }
+
+        /* Premium Search and Filter Section */
+        .filter-section {
+            background: linear-gradient(135deg, #242424, #1a1a1a);
+            border: 1px solid #8f7130;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.08);
+        }
+
+        .filter-heading {
+            color: #d4af37;
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .filter-section .form-control,
+        .filter-section .form-select {
+            height: 42px;
+        }
+
+        .filter-section .btn {
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .filter-section .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .filter-reset {
+            background-color: transparent;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+        }
+
+        .filter-reset:hover {
+            background-color: #d4af37;
+            color: #111;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0d0d0d;
+            color: #d4af37;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+            border-top: 2px solid #c9a44c;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        footer p {
+            color: #d4af37;
+            margin: 0;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+
+        {% if user.is_authenticated %}
+
+            <a class="navbar-brand" href="{% url 'food_home' %}">
+                Restaurant Menu Manager
+            </a>
+
+            <div class="ms-auto d-flex align-items-center gap-2 flex-wrap">
+
+                <a href="{% url 'food_home' %}" class="btn btn-outline-light">
+                    Home
+                </a>
+
+                <a href="{% url 'explore_menu' %}" class="btn btn-outline-light">
+                    Explore Menu
+                </a>
+
+                {% if user.is_staff %}
+                    <a href="{% url 'dashboard' %}" class="btn btn-warning">
+                        Dashboard
+                    </a>
+
+                    <a href="{% url 'add_food' %}" class="btn btn-warning">
+                        Add Food
+                    </a>
+                {% endif %}
+
+                <form method="POST" action="{% url 'logout' %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">
+                        Logout
+                    </button>
+                </form>
+
+            </div>
+
+        {% else %}
+
+            <!-- Application Name + Login + Register -->
+            <a class="navbar-brand" href="{% url 'login' %}">
+                Restaurant Menu Manager
+            </a>
+
+            <div class="ms-auto d-flex align-items-center gap-2">
+
+                <a href="{% url 'login' %}" class="btn btn-outline-light">
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}" class="btn btn-primary">
+                    Register
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+</nav>
+
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+
+        <!-- Django Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
+                     role="alert">
+
+                    {{ message }}
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Restaurant Menu Manager | Django Project</p>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+</html>

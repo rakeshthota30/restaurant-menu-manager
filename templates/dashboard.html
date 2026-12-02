@@ -1,0 +1,62 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">Restaurant Dashboard</h2>
+
+<div class="row text-center">
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow bg-primary text-white">
+            <div class="card-body">
+                <h5>Total Food Items</h5>
+                <h2>{{ total_foods }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow bg-success text-white">
+            <div class="card-body">
+                <h5>Available Foods</h5>
+                <h2>{{ available_foods }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow bg-danger text-white">
+            <div class="card-body">
+                <h5>Unavailable Foods</h5>
+                <h2>{{ unavailable_foods }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow text-success">
+            <div class="card-body">
+                <h5>Total Categories</h5>
+                <h2>{{ total_categories }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="text-center mt-4">
+
+    <a href="{% url 'food_home' %}" class="btn btn-primary">
+        View Food Menu
+    </a>
+
+    <a href="{% url 'add_food' %}" class="btn btn-success">
+        Add New Food
+    </a>
+
+</div>
+
+{% endblock %}

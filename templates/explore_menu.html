@@ -1,0 +1,309 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Our Food Menu - Rakesh Restaurant{% endblock %}
+
+{% block content %}
+
+<!-- Menu Heading -->
+<div class="text-center mb-5">
+
+    <p class="banner-subtitle">DISCOVER OUR DELICIOUS FOOD</p>
+
+    <h1 class="banner-title">Our Food Menu</h1>
+
+    <div class="gold-divider"></div>
+
+    <p class="banner-description">
+        Explore our delicious collection of freshly prepared foods.
+        Quality Ingredients, Amazing Taste!
+    </p>
+
+</div>
+
+
+<!-- Search and Filter Section -->
+<div class="filter-section">
+
+    <h4 class="filter-heading">
+        Find Your Favourite Food
+    </h4>
+
+    <form method="GET" class="row g-3">
+
+        <!-- Search -->
+        <div class="col-md-4">
+            <input type="text"
+                   name="search"
+                   class="form-control"
+                   placeholder="Search food name..."
+                   value="{{ search_query }}">
+        </div>
+
+        <!-- Category -->
+        <div class="col-md-4">
+            <select name="category" class="form-select">
+
+                <option value="">All Categories</option>
+
+                {% for cat in categories %}
+                    <option value="{{ cat }}"
+                        {% if selected_category == cat %}selected{% endif %}>
+                        {{ cat }}
+                    </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <!-- Food Type -->
+        <div class="col-md-4">
+            <select name="food_type" class="form-select">
+
+                <option value="">All Food Types</option>
+
+                <option value="Veg"
+                    {% if food_type == 'Veg' %}selected{% endif %}>
+                    Veg
+                </option>
+
+                <option value="Non-Veg"
+                    {% if food_type == 'Non-Veg' %}selected{% endif %}>
+                    Non-Veg
+                </option>
+
+            </select>
+        </div>
+
+        <!-- Availability -->
+        <div class="col-md-4">
+            <select name="availability" class="form-select">
+
+                <option value="">All Foods</option>
+
+                <option value="available"
+                    {% if availability == 'available' %}selected{% endif %}>
+                    Available
+                </option>
+
+                <option value="unavailable"
+                    {% if availability == 'unavailable' %}selected{% endif %}>
+                    Unavailable
+                </option>
+
+            </select>
+        </div>
+
+        <!-- Sorting -->
+        <div class="col-md-4">
+            <select name="sort" class="form-select">
+
+                <option value="" {% if not sort_by %}selected{% endif %}>
+                    Newest First
+                </option>
+
+                <option value="price_low"
+                    {% if sort_by == 'price_low' %}selected{% endif %}>
+                    Price: Low to High
+                </option>
+
+                <option value="price_high"
+                    {% if sort_by == 'price_high' %}selected{% endif %}>
+                    Price: High to Low
+                </option>
+
+                <option value="oldest"
+                    {% if sort_by == 'oldest' %}selected{% endif %}>
+                    Oldest First
+                </option>
+
+            </select>
+        </div>
+
+        <!-- Minimum Price -->
+        <div class="col-md-2">
+            <input type="number"
+                   name="min_price"
+                   class="form-control"
+                   placeholder="Min Price"
+                   value="{{ min_price }}"
+                   min="0"
+                   step="0.01">
+        </div>
+
+        <!-- Maximum Price -->
+        <div class="col-md-2">
+            <input type="number"
+                   name="max_price"
+                   class="form-control"
+                   placeholder="Max Price"
+                   value="{{ max_price }}"
+                   min="0"
+                   step="0.01">
+        </div>
+
+        <!-- Search Button -->
+        <div class="col-md-6">
+            <button type="submit" class="btn btn-primary w-100">
+                Search Food
+            </button>
+        </div>
+
+        <!-- Reset Button -->
+        <div class="col-md-6">
+            <a href="{% url 'explore_menu' %}"
+               class="btn filter-reset w-100">
+                Reset Filters
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+
+<!-- Food Items -->
+<div class="row mt-4">
+
+    {% for food in foods %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="food-card">
+
+                <!-- Food Image -->
+                {% if food.image %}
+
+                    <img src="{{ food.image.url }}"
+                         class="food-card-img"
+                         alt="{{ food.name }}">
+
+                {% else %}
+
+                    <div class="food-card-placeholder">
+                        <span>No Image Available</span>
+                    </div>
+
+                {% endif %}
+
+
+                <!-- Food Information -->
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        {{ food.name }}
+                    </h5>
+
+                    <p class="card-text">
+                        {{ food.description }}
+                    </p>
+
+                    <!-- Price -->
+                    <p class="food-price">
+                        ₹{{ food.price }}
+                    </p>
+
+                    <p>
+                        <strong>Category:</strong> {{ food.category }}
+                    </p>
+
+                    <p>
+                        <strong>Food Type:</strong> {{ food.food_type }}
+                    </p>
+
+                    <!-- Availability -->
+                    <div class="mb-2">
+
+                        {% if food.is_available %}
+                            <span class="badge bg-success">
+                                Available
+                            </span>
+                        {% else %}
+                            <span class="badge bg-danger">
+                                Not Available
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                    <!-- View Details Button -->
+                    <div class="food-buttons">
+
+                        <a href="{% url 'food_detail' food.id %}"
+                           class="btn btn-primary w-100">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="col-12 text-center mt-4">
+
+            <h4>No food items found!</h4>
+
+            <p>Try changing your search or filter options.</p>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- Pagination -->
+{% if page_obj.has_other_pages %}
+
+<div class="d-flex justify-content-center mt-4">
+
+    <nav>
+        <ul class="pagination">
+
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link"
+                       href="?search={{ search_query|urlencode }}&category={{ selected_category|urlencode }}&availability={{ availability|urlencode }}&food_type={{ food_type|urlencode }}&min_price={{ min_price|urlencode }}&max_price={{ max_price|urlencode }}&sort={{ sort_by|urlencode }}&page={{ page_obj.previous_page_number }}">
+                        Previous
+                    </a>
+                </li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+                <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                    <a class="page-link"
+                       href="?search={{ search_query|urlencode }}&category={{ selected_category|urlencode }}&availability={{ availability|urlencode }}&food_type={{ food_type|urlencode }}&min_price={{ min_price|urlencode }}&max_price={{ max_price|urlencode }}&sort={{ sort_by|urlencode }}&page={{ num }}">
+                        {{ num }}
+                    </a>
+                </li>
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link"
+                       href="?search={{ search_query|urlencode }}&category={{ selected_category|urlencode }}&availability={{ availability|urlencode }}&food_type={{ food_type|urlencode }}&min_price={{ min_price|urlencode }}&max_price={{ max_price|urlencode }}&sort={{ sort_by|urlencode }}&page={{ page_obj.next_page_number }}">
+                        Next
+                    </a>
+                </li>
+            {% endif %}
+
+        </ul>
+    </nav>
+
+</div>
+
+{% endif %}
+
+<!-- Back to Home -->
+<div class="text-center mt-4 mb-4">
+    <a href="{% url 'food_home' %}" class="btn btn-outline-light">
+        Back to Home
+    </a>
+</div>
+
+{% endblock %}
