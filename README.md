@@ -1,148 +1,78 @@
 # Restaurant Menu Manager
 
-A simple web-based Restaurant Menu Management System that allows restaurant owners or staff to manage food items, categories, prices, and menu availability.
+A web-based Restaurant Menu Management System developed using Python, Django, and MySQL. It helps restaurant managers manage food categories, menu items, prices, images, and availability. Customers can browse the restaurant menu and view food details.
 
 ## Features
 
 ### Admin / Restaurant Manager
-
-- Register/login
-- Add new food items
-- Edit food item details
-- Delete food items
+- Login and logout
 - Manage food categories
-- Update food item prices
-- Manage food item availability (Available / Unavailable)
+- Add, edit, and delete food items
+- Upload food images
+- Update food prices
+- Manage food availability (Available / Unavailable)
 - View all menu items
-- Search food items
-- Filter menu items by category
+- Search and filter food items
+- View dashboard statistics
 
 ### Customer
-
 - View restaurant menu
 - Browse food items by category
-- Search for food items
-- View food item details
+- Search food items
+- View food images and descriptions
 - Check food prices
-- View item availability
+- Check item availability
 
 ## Technology Stack
 
 - Python
-- Flask
-- Flask-SQLAlchemy
+- Django
 - MySQL
-- PyMySQL
 - HTML
 - CSS
 - JavaScript
 - Bootstrap
 
-## Project Structure
-
-```text
-restaurant_menu_manager/
-├── app.py
-├── config.py
-├── extensions.py
-├── requirements.txt
-├── .env
-├── models/
-├── routes/
-├── templates/
-├── static/
-└── database/
-```
-
-## Local Setup
-
-### 1. Create a virtual environment
-
-Windows:
-
-```bash
-python -m venv venv
-venv\Scripts\activate
-```
-
-### 2. Install packages
-
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Create the database
-
-Open MySQL:
-
-```sql
-CREATE DATABASE restaurant_menu_manager;
-```
-
-The application will create its tables automatically on first run.
-
-### 4. Create `.env`
-
-Copy `.env.example` to `.env` and update:
-
-```ini
-SECRET_KEY=your-secret-key
-DATABASE_URL=mysql+pymysql://root:YOUR_PASSWORD@localhost/restaurant_menu_manager
-```
-
-### 5. Run
-
-```bash
-python app.py
-```
-
-Open:
-
-```text
-http://127.0.0.1:5000
-```
-
 ## Architecture
 
-Browser -> Flask routes -> SQLAlchemy models -> MySQL
+Browser → Django URLs → Django Views → Django Models (ORM) → MySQL Database
 
-Authentication uses Flask sessions. Passwords are stored as secure hashes using Werkzeug.
+The application follows Django's Model-View-Template (MVT) architecture. Django authentication is used for manager login, and passwords are securely stored using password hashing.
 
 ## Security
 
+- Django authentication
 - Password hashing
-- Session-based authentication
-- Role-based authorization
-- Database constraints
+- CSRF protection
+- Login-required views
+- Role-based access control
 - Input validation
-- Environment variables for secrets
-- Protected admin/manager routes
-- Validation of food item prices and availability
+- Database constraints
+- File upload validation
 
 ## Assumptions / Limitations
 
-- Restaurant managers are responsible for managing menu items.
-- Customers can view the menu but cannot modify menu details.
-- Online ordering and payment systems are not included.
-- Real-time notifications are not included.
+- Restaurant managers are responsible for managing menu items and categories.
+- Customers can view menu information but cannot modify it.
+- Online food ordering is not included.
+- Online payment integration is not included.
+- Delivery tracking is not included.
 - Multiple restaurant branches are outside the current scope.
-- Admin dashboard functionality can be extended in future versions.
-- For production deployment, use HTTPS, a strong secret key, secure cookie settings, and a managed database.
 
-## Deployment
+## Local Setup
 
-The project can be deployed to a Python-compatible service such as Render. Configure the production database connection and environment variables in the hosting provider.
+1. Clone the GitHub repository.
+2. Create and activate a Python virtual environment.
+3. Install dependencies using `pip install -r requirements.txt`.
+4. Create a MySQL database named `restaurant_menu_manager`.
+5. Configure MySQL database credentials in Django `settings.py`.
+6. Run database migrations using `python manage.py migrate`.
+7. Start the server using `python manage.py runserver`.
 
-Example production start command:
+## Live Link
 
-```bash
-gunicorn app:app
-```
+http://127.0.0.1:8000/
 
-## Live Links
+## GitHub Repository
 
-Add your deployed application URL here.
-
-## GitHub Links
-
-Add your GitHub repository URL here.
+https://github.com/rakeshthota30/restaurant-menu-manager.git
